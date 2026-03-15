@@ -1,0 +1,170 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Dashboard</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<style>
+
+#suggestions{
+width:420px;
+margin:auto;
+background:white;
+border:1px solid #ddd;
+border-top:none;
+}
+
+.suggest-item{
+padding:10px;
+cursor:pointer;
+text-align:left;
+}
+
+.suggest-item:hover{
+background:#f2f2f2;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<a href="/users/logout/" class="logout-btn">Logout</a>
+
+<div class="container">
+
+<h1 class="title">BEST DEALS</h1>
+
+<h3 class="welcome">Welcome {{ user.name }}</h3>
+
+<form method="GET">
+
+<input type="text" id="searchBox" name="q" placeholder="Search products..." autocomplete="off">
+
+<br><br>
+
+<button type="submit">Search</button>
+
+</form>
+
+<div id="suggestions"></div>
+
+{% if query and not products %}
+<p style="color:red; font-size:20px; margin-top:20px;">
+No item found
+</p>
+{% endif %}
+
+{% if products %}
+
+{% for product in products %}
+
+<div class="product-box">
+
+<h2 class="product-title">{{ product.name }}</h2>
+
+{% if product.image %} <img src="{{ product.image.url }}" class="product-image">
+{% endif %}
+
+<div class="compare-box">
+
+<!-- AMAZON -->
+
+<div class="shop-box {% if product.best == 'Amazon' %}best-card{% endif %}">
+
+<img src="{% static 'images/amazon.png' %}" class="shop-logo">
+
+<p class="price">₹{{ product.amazon_price }}</p>
+
+<a href="{{ product.amazon_link }}" target="_blank" class="buy-btn">
+Buy on Amazon
+</a>
+
+</div>
+
+<!-- FLIPKART -->
+
+<div class="shop-box {% if product.best == 'Flipkart' %}best-card{% endif %}">
+
+<img src="{% static 'images/flipkart.png' %}" class="shop-logo">
+
+<p class="price">₹{{ product.flipkart_price }}</p>
+
+<a href="{{ product.flipkart_link }}" target="_blank" class="buy-btn">
+Buy on Flipkart
+</a>
+
+</div>
+
+</div>
+
+<div class="best-price">
+
+Best Deal: {{ product.best }}
+
+<br>
+
+You Save ₹{{ product.save_amount }}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+</div>
+
+<script>
+
+const searchBox = document.getElementById("searchBox");
+const suggestionsBox = document.getElementById("suggestions");
+
+searchBox.addEventListener("keyup", function(){
+
+let query = searchBox.value;
+
+if(query.length === 0){
+suggestionsBox.innerHTML = "";
+return;
+}
+
+fetch(`/products/suggestions/?q=${query}`)
+.then(response => response.json())
+.then(data => {
+
+let html = "";
+
+data.forEach(item => {
+html += `<div class="suggest-item">${item}</div>`;
+});
+
+suggestionsBox.innerHTML = html;
+
+});
+});
+
+
+document.addEventListener("click", function(e){
+
+if(e.target.classList.contains("suggest-item")){
+
+searchBox.value = e.target.innerText;
+suggestionsBox.innerHTML = "";
+
+}
+
+});
+
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,206 @@
+body{
+    margin:0;
+    padding:0;
+    font-family: Georgia, serif;
+    background:#f4f4f4;
+}
+
+/* Main container */
+.container{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+    padding-top:80px;
+}
+
+/* Title */
+.title{
+    font-size:70px;
+    color:#6aa6b0;
+    text-shadow:3px 3px 6px rgba(0,0,0,0.2);
+}
+
+.subtitle{
+    color:#9fbcc3;
+    font-size:18px;
+}
+
+/* Welcome text */
+.welcome{
+    color:#3a7d88;
+    font-size:22px;
+    margin-top:10px;
+    font-weight:500;
+}
+
+/* Search input */
+input{
+    width:420px;
+    padding:14px;
+    border:1px solid #ddd;
+}
+
+/* Buttons */
+button{
+    width:420px;
+    padding:18px;
+    border:none;
+    background:#9cc4cc;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    box-shadow:0px 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Logout button */
+.logout-btn{
+    position:absolute;
+    top:30px;
+    right:40px;
+    background:#3a7d88;
+    color:white;
+    padding:10px 16px;
+    text-decoration:none;
+    border-radius:6px;
+}
+
+/* Product section */
+.product-box{
+    margin-top:40px;
+}
+
+.product-title{
+    margin-top:40px;
+    font-size:26px;
+}
+
+.product-image{
+    width:180px;
+    margin:20px auto;
+    display:block;
+}
+
+/* Comparison layout */
+.compare-box{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:20px;
+}
+
+/* Shop cards */
+.shop-box{
+    width:220px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0px 6px 15px rgba(0,0,0,0.15);
+    text-align:center;
+}
+
+/* Shop logo */
+.shop-logo{
+    width:120px;
+    margin-bottom:10px;
+}
+
+/* Price text */
+.price{
+    font-size:22px;
+    font-weight:bold;
+    margin:10px 0;
+}
+
+/* Buy button */
+.buy-btn{
+    display:inline-block;
+    padding:10px 16px;
+    background:#3a7d88;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+}
+
+/* Best price section */
+.best-price{
+    margin-top:25px;
+    font-size:18px;
+    font-weight:bold;
+    color:green;
+}
+
+.shop-box:hover{
+    transform:translateY(-5px);
+    transition:0.2s;
+}
+
+.best-card{
+    border:2px solid #3a7d88;
+}
+
+.admin-btn{
+    position:absolute;
+    top:30px;
+    right:40px;
+    background:#3a7d88;
+    color:white;
+    padding:10px 18px;
+    text-decoration:none;
+    border-radius:6px;
+    font-size:14px;
+    box-shadow:0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.admin-btn:hover{
+    background:#2f646c;
+}
+
+#suggestions{
+    width:420px;
+    margin:auto;
+    background:white;
+    border:1px solid #ddd;
+}
+
+.suggest-item{
+    padding:10px;
+    cursor:pointer;
+}
+
+.suggest-item:hover{
+    background:#f2f2f2;
+}
+
+.login-form{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:15px;
+margin-top:40px;
+}
+
+.login-form input{
+width:420px;
+padding:14px;
+border:1px solid #ddd;
+}
+
+.login-form button{
+width:420px;
+padding:18px;
+background:#9cc4cc;
+border:none;
+color:white;
+font-size:20px;
+cursor:pointer;
+box-shadow:0px 4px 8px rgba(0,0,0,0.2);
+}
+
+.error-msg{
+color:red;
+font-weight:bold;
+}
+
+.register-link{
+margin-top:10px;
+}
